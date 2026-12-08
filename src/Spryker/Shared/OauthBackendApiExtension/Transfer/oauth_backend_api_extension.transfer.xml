@@ -6,4 +6,42 @@
 
     <transfer name="GlueRequestValidation">
     </transfer>
+
+    <transfer name="IdentityProvider" strict="true">
+        <property name="name" type="string"/>
+        <property name="linkText" type="string"/>
+        <property name="redirectUris" type="string[]" singular="redirectUri"/>
+    </transfer>
+
+    <transfer name="IdentityProviderAuthorizationRequest" strict="true">
+        <property name="identityProvider" type="string"/>
+        <property name="redirectUri" type="string"/>
+        <property name="codeChallenge" type="string"/>
+    </transfer>
+
+    <transfer name="IdentityProviderAuthorizationResponse" strict="true">
+        <property name="isSuccessful" type="bool"/>
+        <property name="authorizationUrl" type="string"/>
+        <property name="state" type="string"/>
+    </transfer>
+
+    <transfer name="ResourceOwnerRequest">
+        <property name="code" type="string"/>
+        <property name="provider" type="string"/>
+        <property name="codeVerifier" type="string"/>
+        <property name="redirectUri" type="string"/>
+    </transfer>
+
+    <transfer name="ResourceOwnerResponse">
+        <property name="isSuccessful" type="bool"/>
+        <property name="resourceOwner" type="ResourceOwner"/>
+    </transfer>
+
+    <transfer name="ResourceOwner">
+        <property name="id" type="string"/>
+        <property name="provider" type="string"/>
+        <property name="email" type="string"/>
+        <property name="firstName" type="string"/>
+        <property name="lastName" type="string"/>
+    </transfer>
 </transfers>
